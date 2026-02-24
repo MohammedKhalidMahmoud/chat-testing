@@ -5,6 +5,9 @@ let myUserId = null;
 
 function connectSocket() {
   const token = document.getElementById("token").value;
+    // Decode JWT payload (no verification, just for display)
+  const payload = JSON.parse(atob(token.split('.')[1]));
+  myUserId = payload.userId; // ✅ store it
   console.log(io);
   socket = io("http://localhost:5000", {
     auth: { token }
@@ -12,9 +15,11 @@ function connectSocket() {
 
   socket.on("connect", () => {
     console.log("Connected:", socket.id);
+    console.log("My UserId: ", myUserId);
   });
 
   socket.on("new_message", (message) => {
+    console.log("new_message received:", message);
     appendMessage(message);
   });
 
@@ -39,7 +44,7 @@ function joinConversation() {
 
 function sendMessage() {
   const content = document.getElementById("messageInput").value;
-
+  console.log("Sending message:", { conversationId: currentConversationId, content });
   socket.emit("send_message", {
     conversationId: currentConversationId,
     content: content
@@ -83,7 +88,8 @@ function markAsRead() {
 function appendMessage(message) {
   const div = document.createElement("div");
 
-  if (socket && message.senderId === socket.id) {
+  // ✅ Compare against userId, not socket.id
+  if (myUserId && message.senderId === myUserId) {
     div.className = "me";
   } else {
     div.className = "other";
