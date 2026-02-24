@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Chat Tester</title>
+  <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+  <script src="./index.js"></script>
+  
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    #messages { border: 1px solid #ccc; height: 300px; overflow-y: auto; padding: 10px; }
+    .me { text-align: right; color: blue; }
+    .other { text-align: left; color: green; }
+  </style>
+</head>
+<body>
+
+<h2>Chat Testing Client</h2>
+
+<!-- LOGIN -->
+<div>
+  <h3>Login</h3>
+  <input id="token" placeholder="Paste JWT token here" size="60"/>
+  <button onclick="connectSocket()">Connect</button>
+</div>
+
+<hr/>
+
+<!-- CONVERSATION -->
+<div>
+  <h3>Conversation</h3>
+  <input id="conversationId" placeholder="Conversation ID" size="40"/>
+  <button onclick="joinConversation()">Join</button>
+  <button onclick="fetchMessages()">Fetch Messages</button>
+  <button onclick="markAsRead()">Mark As Read</button>
+</div>
+
+<hr/>
+
+<!-- MESSAGES -->
+<div id="messages"></div>
+
+<br/>
+
+<!-- SEND MESSAGE -->
+<input id="messageInput" placeholder="Type message..." size="60"/>
+<button onclick="sendMessage()">Send</button>
+
+
+
+</body>
+</html>
